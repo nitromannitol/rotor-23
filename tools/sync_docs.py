@@ -1,8 +1,10 @@
-"""Regenerate the manifest-derived tables in README.md and CORRESPONDENCE.md.
+"""Regenerate the manifest-derived blocks in README.md and CORRESPONDENCE.md.
 
-Both documents restate what `ledger/manifest.yaml` already records: how many
-nodes exist, what state each is in, and where in the paper each one comes from.
-Restated facts go stale.  Everything between a BEGIN/END marker pair below is
+README.md states how many statements the manifest pins and what is proved;
+CORRESPONDENCE.md also lists every node, its state and where in the paper it
+comes from, and describes the square-lattice form of Proposition 1.2.  Both
+restate what `ledger/manifest.yaml` already records, and restated facts go
+stale.  Everything between a BEGIN/END marker pair below is
 generated from the manifest, so the prose in those files never disagrees with
 the checker again.
 
@@ -14,7 +16,6 @@ from __future__ import annotations
 
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 try:
@@ -100,28 +101,26 @@ def surface_table(nodes: list[dict]) -> str:
 
 
 def status_block(nodes: list[dict]) -> str:
-    counts = Counter(n["state"] for n in nodes)
-    parts = ", ".join(f"{counts[s]} `{s}`" for s in sorted(counts))
-    draft = [n["id"] for n in nodes if n["state"] == "DRAFT_SORRY"]
-    # State what is actually true.  Claiming a clean axiom closure while a
-    # `DRAFT_SORRY` node exists is exactly the drift these blocks exist to stop.
+    """One plain paragraph: what the manifest pins and what is proved."""
+    theorems = [n for n in nodes if n["state"] in ("PROVED", "SEALED")]
+    cited = [n for n in nodes if n["state"] == "FROZEN"]
+    draft = [n for n in nodes if n["state"] == "DRAFT_SORRY"]
+    parts = [f"{len(theorems)} theorems, all proved"]
+    for n in cited:
+        if n.get("proved_by"):
+            parts.append(f"a result from other works stated as the Lean proposition "
+                         f"`{n['export']}`, proved by `{n['proved_by']}`")
+        else:
+            parts.append(f"a result from other works stated as the Lean proposition "
+                         f"`{n['export']}` and taken as a hypothesis")
     if draft:
-        which = ", ".join(f"`{i}`" for i in draft)
-        body = (
-            f"The {len(nodes) - len(draft)} sealed nodes are machine-checked and no\n"
-            f"sealed node's axiom closure contains `sorryAx`.  Still open: {which},\n"
-            f"whose statement is frozen and whose proof is a registered `sorry`.")
-    else:
-        body = (
-            "The registered theorems have machine-checked proofs: no `sorry`, no axiom added by\n"
-            "this development, and every axiom closure is exactly Lean's three\n"
-            "standard axioms `propext`, `Classical.choice` and `Quot.sound`.  The\n"
-            "`FROZEN` nodes record cited propositions; proof witnesses are recorded\n"
-            "in the manifest and used by the unconditional results.")
-    return (
-        f"Status: **{len(nodes)} registered statements: {parts}.**  {body}  Run\n"
-        f"`python3 tools/check_axioms.py` to confirm.  These counts are generated\n"
-        f"from `ledger/manifest.yaml` by `python3 tools/sync_docs.py`.")
+        which = ", ".join(f"`{n['id']}`" for n in draft)
+        parts.append(f"{len(draft)} not yet proved ({which})")
+    head = (f"[`ledger/manifest.yaml`](ledger/manifest.yaml) pins {len(nodes)} statements, "
+            f"each by the SHA-256 of its text:\n" + "; ".join(parts) + ".")
+    which_proofs = "The other proofs use" if draft else "Every proof uses"
+    return (head + f"\n{which_proofs} only Lean's standard axioms `propext`, `Classical.choice` "
+            "and `Quot.sound`;\n`python3 tools/check_axioms.py` checks this.")
 
 
 def splice(text: str, begin: str, end: str, body: str) -> str:
@@ -137,7 +136,6 @@ def main() -> int:
 
     square = square_perturbations_block(nodes)
     targets = [
-        (ROOT / "README.md", SQUARE_BEGIN, SQUARE_END, square),
         (ROOT / "CORRESPONDENCE.md", SQUARE_BEGIN, SQUARE_END, square),
         (ROOT / "CORRESPONDENCE.md", SURFACE_BEGIN, SURFACE_END, surface_table(nodes)),
         (ROOT / "README.md", STATUS_BEGIN, STATUS_END, status_block(nodes)),
