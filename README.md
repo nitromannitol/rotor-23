@@ -1,70 +1,89 @@
 # Eulerian walkers on ℤ² have range exponent 2/3
 
-A machine-checked **Lean 4** formalization of the paper
-
-> Ahmed Bou-Rabee and Yuval Peres,
-> *Eulerian walkers on `ℤ²` have range exponent `2/3`*,
-> [arXiv:2608.23545](https://arxiv.org/abs/2608.23545).
-
-The paper's source is included under [`paper/`](paper/). The five main results are
-proved without unproved literature hypotheses. The Liggett–Schonmann–Stacey domination
-input is proved as `Rotor.External.lss_holds` using
-[Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability).
-The development uses Mathlib and Lattice-Probability, including its vendored percolation results.
-
 [![CI](https://github.com/nitromannitol/rotor-23/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/rotor-23/actions/workflows/build.yml)
 [![Comparator audit](https://github.com/nitromannitol/rotor-23/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/rotor-23/actions/workflows/comparator.yml)
 
-## What is proved
+A Lean 4 formalization of the paper
 
-A rotor configuration assigns to each site of `ℤ²` one of the four directions `N, E, S, W`,
-and the clockwise mechanism cycles them in that order. A walker at `X_t` turns the rotor at
-`X_t` one step clockwise and moves along it. From a fixed start `o`, `R_t = {X_0, …, X_t}` is
-the range, `T(n)` is the time at which `n` circuits (each `deg(o)` successive returns to `o`)
-are complete, and `A_n = R_{T(n)}`. Theorem 1.1 of the paper says that when the initial rotors
-are independent and uniform, then almost surely the walk is recurrent, `n⁻¹ A_n` converges in
-Hausdorff distance to a deterministic compact convex set `B` with the origin in its interior,
-`t^{-1/3} R_t` converges to `κ B` for a deterministic `κ > 0`, and `|R_t| t^{-2/3}` converges
-to a deterministic constant in `(0, ∞)`. The theorem also covers doubly periodic plane graphs
-of maximum degree three; Proposition 1.2 extends it to independent rotor laws close to
-uniform in total variation, and Proposition 1.3 gives a doubly periodic plane graph, the
-square lattice with `M` leaves attached to every vertex, on which the walk is transient for
-large `M`. The model is stated precisely in
-[Standing assumptions and scope](#standing-assumptions-and-scope).
+> Ahmed Bou-Rabee and Yuval Peres,
+> [*Eulerian walkers on `ℤ²` have range exponent `2/3`*](https://arxiv.org/abs/2608.23545),
+> arXiv:2608.23545 (2026).
 
-The unconditional results are in [`Rotor/MainTheoremsUnconditional.lean`](Rotor/MainTheoremsUnconditional.lean)
-and `Rotor.pendant_counterexample` is in [`Rotor/MainTheorems.lean`](Rotor/MainTheorems.lean).
-The original conditional declarations remain available there. The ledger also registers
-unconditional statements in [`Rotor/Frozen/Unconditional/`](Rotor/Frozen/Unconditional/).
+Every theorem, lemma and proposition of the paper is stated and proved in Lean, with no `sorry` and
+only the standard axioms. The results from other works that the proofs use are proved in Lean as
+well, including the six that the paper's introduction names as hypotheses of its formalization. The
+main theorems therefore hold in Lean with no assumption beyond the setting of the paper.
 
-| Paper | Lean declaration | Content |
-| --- | --- | --- |
-| Theorem 1.1, square lattice | `Rotor.main_square_unconditional` | recurrence, limit shape and range exponent of the clockwise rotor walk on `ℤ²` |
-| Theorem 1.1, degree three | `Rotor.main_degree_three_unconditional` | the same on a doubly periodic graph of maximum degree three |
-| Proposition 1.2, square lattice | `Rotor.perturbations_square_unconditional` | recurrence, and the limit shape under periodic marginals, for rotor laws close to uniform |
-| Proposition 1.2, degree three | `Rotor.perturbations_degree_three_unconditional` | the same on a doubly periodic graph of maximum degree three |
-| Proposition 1.3 | `Rotor.pendant_counterexample` | the walk on the square lattice with `M` leaves at every vertex is almost surely not recurrent for large `M` |
+## The paper
 
-**Theorem 1.1, square lattice (`Rotor.main_square_unconditional`).** On `ℤ²` with the clockwise mechanism
-and independent uniform initial rotors, there are a compact convex `B` with the origin in its
-interior and constants `κ, c > 0` such that almost surely:
+A *rotor walk* on a graph moves deterministically once its initial state is fixed. Each vertex `v`
+carries a *rotor*, one of the directed edges out of `v`, and a *rotor mechanism* fixes a cyclic order
+of these edges. At each step the walker turns the rotor at its position to the next edge in the
+cyclic order and moves along it. On `ℤ²` the *clockwise* mechanism has the order `N, E, S, W`. Such
+walks are also called Eulerian walkers.
 
-1. *Recurrence.* The walk is recurrent and every circuit completes.
-2. *Limit shape.* `n⁻¹ A_n → B` and `t^{-1/3} R_t → κ B` in Hausdorff distance (coordinates
-   centered at `o`), and the inner and outer bounds `((1 - ε) n) • B` and `((1 + ε) n) • B`
-   on `A_n` hold eventually.
-3. *Range exponent.* `|R_t| / t^{2/3} → c`.
+Start the walk at a vertex `o`. The *range* `R_t = {X_0, …, X_t}` is the set of vertices visited by
+time `t`. A *circuit* is `deg(o)` successive returns to `o`, `T(n)` is the time at which `n` circuits
+are complete, and `A_n = R_{T(n)}`. The walk is *recurrent* if it visits every vertex infinitely
+often. A *doubly periodic graph* is a locally finite graph in `ℝ²` on which a rank-two lattice acts
+by translations that are automorphisms with finitely many orbits.
 
-The domination input is proved as `Rotor.External.lss_holds`.
+**Theorem 1.1.** Let `G` be `ℤ²` with the clockwise mechanism, or a doubly periodic graph of maximum
+degree three with a doubly periodic mechanism. Let the initial rotors be independent and uniform.
+Then almost surely:
+(i) the walk is recurrent;
+(ii) `n⁻¹ A_n → B` and `t^{−1/3} R_t → κ B` in Hausdorff distance, for a deterministic compact
+convex set `B` with the origin in its interior and a deterministic `κ > 0`;
+(iii) `|R_t| t^{−2/3}` converges to a deterministic constant in `(0, ∞)`.
 
-**Theorem 1.1, degree three (`Rotor.main_degree_three_unconditional`).** The same conclusions on a
-connected infinite graph of maximum degree three with a doubly periodic drawing
-`P : DoublyPeriodic G` and a doubly periodic mechanism, in the coordinates `P.emb`.
+For comparison, simple random walk on `ℤ²` visits of order `t / log t` sites by time `t`.
 
-**Proposition 1.2 (`Rotor.perturbations_square_unconditional`, `Rotor.perturbations_degree_three_unconditional`).** There
-is one `δ > 0` such that for independent rotor laws within total variation `δ` of uniform at
-every vertex the walk is almost surely recurrent from every start, and, when the marginals are
-invariant under the translation lattice, the conclusions of Theorem 1.1 hold. The domination input is proved.
+**Proposition 1.2.** On the same graphs there is `δ > 0` such that, if the initial rotors are
+independent and the law at every vertex is within total variation `δ` of uniform, then (i) holds. If
+in addition these laws are invariant under the translation lattice, then (ii) and (iii) hold.
+
+**Proposition 1.3.** Let `G_M` be `ℤ²` with `M` leaves attached to every vertex, with the clockwise
+order `N, E, S, W, L_1, …, L_M`. There is `M_0` such that for every `M ≥ M_0`, the rotor walk on
+`G_M` with independent uniform initial rotors is transient.
+
+For a finite set `S`, place one particle at the head of each directed edge leaving `S` and move the
+particles by the rotor rule until each has entered `S`; `Φ(S)` is `S` together with the vertices
+visited. Then `A_n = Φⁿ({o})`, and the passage time `τ(x, y) = min{n : y ∈ Φⁿ({x})}` has a
+deterministic asymptotic shape. A path is *live* if, at each internal vertex `x_i`, the edge to
+`x_{i+1}` comes before the edge to `x_{i−1}` in the cyclic order that starts after the initial
+rotor. The proof reduces recurrence and the limit shape to bounds on long live paths (Sections 2
+and 3). It proves these bounds on graphs of maximum degree three (Section 4) and on `ℤ²`, by
+comparison with critical bond percolation (Section 5). Section 6 proves Proposition 1.3.
+
+## The main theorems in Lean
+
+The main theorems are in [`Rotor/MainTheoremsUnconditional.lean`](Rotor/MainTheoremsUnconditional.lean),
+and Proposition 1.3 is in [`Rotor/MainTheorems.lean`](Rotor/MainTheorems.lean). Their only
+hypotheses are those of the paper: the graph and its mechanism, the law of the initial rotors, and
+for Proposition 1.3 the bound `M ≥ 50331645`.
+
+| Paper | Lean declaration |
+| --- | --- |
+| Theorem 1.1, square lattice | `Rotor.main_square_unconditional` |
+| Theorem 1.1, maximum degree three | `Rotor.main_degree_three_unconditional` |
+| Proposition 1.2, square lattice | `Rotor.perturbations_square_unconditional` |
+| Proposition 1.2, maximum degree three | `Rotor.perturbations_degree_three_unconditional` |
+| Proposition 1.3 | `Rotor.pendant_counterexample` |
+
+How to read the statements: a graph is a mathlib `SimpleGraph` that is locally finite, and a
+mechanism is a family of cyclic permutations of the neighbour sets ([`Rotor/Model.lean`](Rotor/Model.lean)).
+The square lattice is `ℤ × ℤ` with the mechanism `clockwise` and the embedding `squareEmb`
+([`Rotor/Square.lean`](Rotor/Square.lean)). A doubly periodic graph is the data
+`P : DoublyPeriodic G`: an injective embedding `P.emb` into `ℝ²`, a `ℤ²`-action by automorphisms and
+orbit representatives ([`Rotor/Periodic.lean`](Rotor/Periodic.lean)); connectedness and
+infiniteness are hypotheses of the statements. The law of the initial rotors
+is `uniformLaw π` or `productLaw ν`, and `tvDist` is the total variation distance.
+
+[`Rotor/MainTheorems.lean`](Rotor/MainTheorems.lean) also states Theorem 1.1 and Proposition 1.2
+with the domination theorem of Liggett, Schonmann and Stacey as an explicit hypothesis (for example
+`Rotor.main_square`). It is proved as `Rotor.External.lss_holds`, and the declarations above are
+these statements with the hypothesis removed. The precise form of Proposition 1.2 on the square
+lattice is as follows.
 
 <!-- SQUARE-PERTURBATIONS-BEGIN (generated by tools/sync_docs.py) -->
 
@@ -83,83 +102,79 @@ See [`Rotor.Frozen.perturbations_square`](Rotor/Frozen/Main/PerturbSquare.lean);
 
 <!-- SQUARE-PERTURBATIONS-END -->
 
-**Proposition 1.3 (`Rotor.pendant_counterexample`).** On the square lattice with
-`M ≥ 50331645 = 3 · 256³ - 3` leaves attached to every vertex and the clockwise order
-`N, E, S, W, L_1, …, L_M`, the walk with independent uniform initial rotors is almost surely
-not recurrent, from every start. Unconditional.
+That registered statement carries the domination theorem as a hypothesis; its form without it is
+`Rotor.Frozen.perturbations_square_unconditional`.
 
-This repository formalizes every theorem, lemma and proposition of the paper: Theorem 1.1 and
-Proposition 1.2, each for the square lattice and for doubly periodic graphs of maximum degree
-three, Proposition 1.3, and the results of Sections 2 to 6.
+## All numbered results
 
-## Standing assumptions and scope
+The paper has 24 numbered theorems, lemmas and propositions; Theorem 1.1 and Proposition 1.2 have one
+Lean declaration for each class of graphs. The table lists each with the Lean declaration that proves
+it. Lemma 2.1 is quoted from Florescu, Levine and Peres, and Lemma 2.2 from Holroyd, Levine,
+Mészáros, Peres, Propp and Wilson; both are proved here. No declaration in the table takes a result
+from other works as a hypothesis.
 
-1. **Every theorem is about every walk that satisfies its hypotheses.** Theorem 1.1 holds for
-   the square lattice with the clockwise mechanism and for every connected infinite
-   `SimpleGraph` with `LocallyFinite` and maximum degree at most three that carries a doubly
-   periodic drawing `P : Rotor.DoublyPeriodic G` and a doubly periodic mechanism
-   (`P.Periodic π`), from every start vertex `o`. Proposition 1.2 holds for the same graphs
-   with one `δ > 0` for all independent rotor laws within total variation `δ` of uniform.
-   Proposition 1.3 holds for every `M ≥ 50331645` and every start vertex. A doubly periodic
-   graph is the data `P : DoublyPeriodic G`: an injective embedding `V → ℝ²`, a `ℤ²`-action
-   by graph automorphisms with a basis of the translation lattice, and a choice of orbit
-   representatives. Connectedness and infiniteness of `V` are hypotheses of the statements,
-   not fields of `P`.
-2. **Axioms and incomplete proofs.** The library contains no `sorry`, no `admit`, no
-   `native_decide` and no new `axiom`. The axiom report of each main theorem consists of
-   exactly `propext`, `Classical.choice` and `Quot.sound`. The unconditional results
-   use the proved literature inputs listed in [Literature inputs](#literature-inputs).
-3. **What is not formalized.** The open questions of Section 7, the figures, the simulations,
-   and the survey of related work in Section 1.3.
-4. **Modelling conventions.**
-   - A graph is a Mathlib `SimpleGraph`, locally finite; a directed edge out of `v` is an
-     element of `G.neighborSet v`; a rotor mechanism is a family of cyclic permutations of the
-     neighbor sets (`Rotor/Model.lean`). The square lattice is `ℤ × ℤ` with the directions
-     numbered `0 = N, 1 = E, 2 = S, 3 = W`, as an instance of the general model
-     (`Rotor/Square.lean`).
-   - `T n` takes values in `ℕ∞`, with `⊤` when no such time exists (the paper's
-     `inf ∅ = ∞`). `A n` is defined through `(T n).toNat`, so at `T n = ⊤` it is the value
-     `R 0 = {o}`; every statement about `A n` carries `T n < ⊤`, or almost-sure recurrence.
-   - In Theorem 1.1, `B`, `κ` and the limit constant are bound before the almost-sure
-     quantifier, so they are deterministic. Conclusion 2 is stated both as Hausdorff
-     convergence and as the inner and outer bounds `((1 - ε) n) • B` and `((1 + ε) n) • B`
-     on `A n`.
-   - The law of the initial rotors is a product law, Mathlib's `Measure.infinitePi` over the
-     neighbor sets with their discrete σ-algebra; almost-sure statements are `∀ᵐ ρ ∂μ`. The
-     total variation distance between two laws on a finite set is `sup_s |μ s - ν s|` over
-     all subsets.
-   - Proposition 1.3 is stated with the explicit `M₀ = 50331645` and asserts almost-sure
-     non-recurrence from every start vertex.
-5. **Explicit versus implicit.** Three Lean statements are not literally the paper's: a
-   routing is its initial state and its list of actuated vertices; `prop:passage` is conjoined
-   with `T(n) < ⊤`; `prop:live-recurrence` is asserted for the fixed start `o`.
-6. **Statements without a formal counterpart.** Every theorem, lemma and proposition of the
-   paper has a registered Lean declaration. The paper-to-Lean map, node by node, is
-   [`CORRESPONDENCE.md`](CORRESPONDENCE.md). Every statement that transcribes a paper
-   statement has a recorded clause-by-clause reading against it
-   (`tools/check_clauses.py`), its quantifier order is checked mechanically
-   (`tools/check_constants.py`), and its exponents are matched against the paper's
-   (`tools/check_exponents.py`).
+| Paper | Lean declaration | Content |
+| --- | --- | --- |
+| Theorem 1.1, square lattice | `Rotor.main_square_unconditional` | Recurrence, limit shape and range exponent `2/3` on `ℤ²`. |
+| Theorem 1.1, maximum degree three | `Rotor.main_degree_three_unconditional` | The same on doubly periodic graphs of maximum degree three. |
+| Proposition 1.2, square lattice | `Rotor.perturbations_square_unconditional` | The same for rotor laws close to uniform on `ℤ²`. |
+| Proposition 1.2, maximum degree three | `Rotor.perturbations_degree_three_unconditional` | The same on graphs of maximum degree three. |
+| Proposition 1.3 | `Rotor.pendant_counterexample` | The walk on `G_M` is transient for large `M`. |
+| Lemma 2.1 | quoted; proved: `Rotor.Frozen.one_circuit` | Between `T(n)` and `T(n+1)` each directed edge is used at most once. |
+| Lemma 2.2 | quoted; proved: `Rotor.Frozen.least_action` | The abelian property of legal routings. |
+| Lemma 2.3 | `Rotor.Frozen.boundary_routing` | Boundary routings use each directed edge at most once and agree when complete. |
+| Proposition 2.4 | `Rotor.Frozen.circuit_iterate` | `A_{n+1} = Φ(A_n)`. |
+| Proposition 2.5 | `Rotor.Frozen.monotonicity` | `S ⊆ T` implies `Φ(S) ⊆ Φ(T)`. |
+| Proposition 2.6 | `Rotor.Frozen.passage` | The passage time `τ` is a metric below `d_G`, and `A_n = {x : τ(o, x) ≤ n}`. |
+| Lemma 2.7 | `Rotor.Frozen.decreasing_positions` | Extraction of live paths from boundary routings. |
+| Proposition 2.8 | `Rotor.Frozen.live_recurrence` | With no infinite live path, every circuit completes and the walk is recurrent. |
+| Proposition 3.1 | `Rotor.Frozen.path_reduction` | Recurrence, shape and range from a tail bound on long live paths. |
+| Proposition 3.2 | `Rotor.Frozen.passage_limit` | `\|τ(o, x) − μ(x)\| / \|x\| → 0` as `\|x\| → ∞`, for a deterministic continuous subadditive homogeneous `μ`. |
+| Proposition 3.3 | `Rotor.Frozen.circuit_shape` | `n⁻¹ A_n → B = {μ ≤ 1}` in Hausdorff distance. |
+| Proposition 3.4 | `Rotor.Frozen.circuit_clock` | `T(n) ~ (β/3) n³` and `\|R_t\| t^{−2/3} → α (3/β)^{2/3}`. |
+| Lemma 3.5 | `Rotor.Frozen.block_live_paths_unconditional` | A block estimate that gives the live-path hypothesis of Proposition 3.1. |
+| Proposition 4.1 | `Rotor.Frozen.subcubic_recurrence` | On graphs of maximum degree three there is almost surely no infinite live path. |
+| Proposition 4.2 | `Rotor.Frozen.degree_three_passage` | Exponential decay of long live paths on doubly periodic graphs of maximum degree three. |
+| Proposition 5.1 | `Rotor.Frozen.square_passage` | Exponential decay of long live paths on `ℤ²`. |
+| Lemma 5.2 | `Rotor.Frozen.square_dual_path` | A live path gives a directed path of open dual edges. |
+| Lemma 5.3 | `Rotor.Frozen.square_constrained_bonds` | Critical bond percolation avoiding a pattern has exponentially small crossing probability. |
+| Lemma 5.4 | `Rotor.Frozen.square_exploration` | Properties of the exploration of dual edges. |
+| Lemma 5.5 | `Rotor.Frozen.square_active_list` | The active list of the exploration. |
+| Lemma 5.6 | `Rotor.Frozen.square_forced_tests` | The number of forced tests has an exponential tail. |
 
-## Literature inputs
+The results from other works that the proofs use are proved as follows.
 
-The paper cites results stated as propositions under [`Rotor/External/`](Rotor/External/).
-All inputs used by the main results are proved. In particular, Liggett–Schonmann–Stacey
-domination is `Rotor.External.lss_holds` in [`Rotor/External/LSSProved.lean`](Rotor/External/LSSProved.lean).
-The other cited results are supplied by the bridge modules. The older conditional forms carry
-`Rotor.External.LSS` explicitly; the unconditional forms apply its proof. See
-[`ASSUMPTIONS.md`](ASSUMPTIONS.md) for the recorded proposition and witness.
+| Result | Lean proof |
+| --- | --- |
+| Domination of `2`-dependent fields, Liggett, Schonmann and Stacey, Theorem 0.0(ii) | `Rotor.External.lss_holds` |
+| Subadditive ergodic theorem, Kingman, Theorems 3 and 5 | `Rotor.Bridge.kingman_holds` |
+| Exponential decay for subcritical bond percolation on `ℤ²`: `p_c = 1/2` (Kesten) and Grimmett, Theorem 3.4 | `Rotor.Bridge.subcriticalDecay_holds` |
+| Abelian property, Holroyd, Levine, Mészáros, Peres, Propp and Wilson, Lemma 3.9 | `Rotor.Bridge.abelian_holds` |
+| One-circuit property, Florescu, Levine and Peres, Lemmas 2.1 and 2.4 | `Rotor.Bridge.oneCircuit_holds` |
+| Holroyd and Propp, Lemma 6 | `Rotor.Bridge.visitsAllOfVisitsOne_holds` |
+| Recurrence does not depend on the start, Angel and Holroyd, Theorem 1 | `Rotor.Bridge.recurrentOfRecurrent_holds` |
 
-## Registered statements
+[`CORRESPONDENCE.md`](CORRESPONDENCE.md) maps every result to its Lean declaration, node by node.
 
-Every statement of the paper is registered: one Lean declaration per theorem, lemma or
-proposition (Theorem 1.1 and Proposition 1.2 as two each), and one proposition per cited
-result. A registered statement's text between the lines `-- FROZEN-STATEMENT-BEGIN` and
-`-- FROZEN-STATEMENT-END` is pinned by the SHA-256 of those bytes in
-[`ledger/manifest.yaml`](ledger/manifest.yaml), together with the paper `\label` and line
-range it transcribes; the proof after the end marker may be rewritten freely. In the manifest,
-a registered statement is `PROVED` when it is proved with an axiom closure of exactly the
-three standard axioms, and `FROZEN` for a cited proposition; its proof is recorded separately.
+## Scope
+
+- **Circuit times.** `T n` takes values in `ℕ∞`, with `⊤` when no such time exists. `A n` is defined
+  through `(T n).toNat`, so every statement about `A n` carries `T n < ⊤` or almost-sure recurrence.
+- **Limit shape.** `B`, `κ` and the limit constant are chosen before the almost-sure quantifier, so
+  they are deterministic. Conclusion (ii) is stated both as Hausdorff convergence and as the bounds
+  `((1 − ε) n) • B` and `((1 + ε) n) • B` on `A n`.
+- **Laws.** The law of the initial rotors is a product law, mathlib's `Measure.infinitePi` over the
+  neighbour sets. The total variation distance between two laws on a finite set is
+  `sup_s |μ s − ν s|` over all subsets.
+- **Proposition 1.3** is stated with the explicit `M_0 = 50331645 = 3 · 256³ − 3`, and asserts that
+  almost surely the walk is not recurrent, from every start vertex.
+- **Statements that are not literal.** A routing is its initial state and its list of actuated
+  vertices. Proposition 2.6 is conjoined with `T(n) < ⊤`, and Proposition 2.8 is asserted for the
+  fixed start `o`.
+- **Not formalized.** The open questions of Section 7, the figures, the simulations, and the survey
+  of related work in Section 1.3.
+
+## Checking the proofs
 
 <!-- STATUS-BEGIN (generated by tools/sync_docs.py) -->
 
@@ -173,162 +188,94 @@ from `ledger/manifest.yaml` by `python3 tools/sync_docs.py`.
 
 <!-- STATUS-END -->
 
-The paper's TeX source is [`paper/rotor.tex`](paper/rotor.tex), pinned by the SHA-256 recorded
-in `ledger/manifest.yaml`; the line ranges cited in [`CORRESPONDENCE.md`](CORRESPONDENCE.md)
-and in the docstrings of the frozen statements refer to it.
+- **No `sorry`.** The library has none, which `tools/check_manifest.py` checks. Each of the 10
+  comparator challenges under [`RotorAudit/`](RotorAudit/) contains one intentional `sorry` at the
+  statement, which the matching solution proves.
+- **Standard axioms only.** [`Rotor/Meta/AxiomsAudit.lean`](Rotor/Meta/AxiomsAudit.lean) prints the
+  axioms of the main theorems: exactly `propext`, `Classical.choice` and `Quot.sound`.
+  [`CERTIFICATE.md`](CERTIFICATE.md) records the axioms of every registered statement.
+- **Pinned statements.** The statement of every registered result is pinned by the SHA-256 of its
+  text in [`ledger/manifest.yaml`](ledger/manifest.yaml), and the paper source by the SHA-256 of
+  [`paper/rotor.tex`](paper/rotor.tex).
+- **Independent check of the statements.** Each main theorem has two comparator pairs in
+  [`RotorAudit/`](RotorAudit/): `<Pair>Unconditional` restates it with no result from other works as
+  a hypothesis, and `<Pair>` restates the form of `Rotor/MainTheorems.lean`. Each `Challenge.lean`
+  rebuilds the model from mathlib alone and states the theorem; the `Solution.lean` proves it from
+  the library. [leanprover/comparator](https://github.com/leanprover/comparator) checks that the two
+  statements agree, that only the standard axioms are used, and replays the proof through an
+  independent implementation of the Lean kernel. See [`RotorAudit/README.md`](RotorAudit/README.md).
+- **Continuous integration.** The **CI** workflow builds the library with no warning, builds the
+  axiom audit and checks the pinned statements. The **Comparator audit** workflow runs the
+  comparator on the 10 pairs.
 
-## Guarantees
-
-- **No `sorry`.** The library has none, and `tools/check_manifest.py`, which CI runs, rejects
-  any `axiom`, `admit` or `sorryAx` token under `Rotor/` and any `sorry` outside a registered
-  `DRAFT_SORRY` node (there are none). The comparator challenges under
-  [`RotorAudit/`](RotorAudit/) each contain one intentional statement-level `sorry`, which the
-  corresponding solution file proves.
-- **Standard axioms only.** The axiom report of each of the 5 main theorems lists exactly
-  `propext`, `Classical.choice` and `Quot.sound`.
-  [`Rotor/Meta/AxiomsAudit.lean`](Rotor/Meta/AxiomsAudit.lean) prints the reports, and the
-  axiom-audit step of the CI workflow builds it and fails on any warning, a `sorry` warning
-  included. [`CERTIFICATE.md`](CERTIFICATE.md) records the axiom closure of every registered
-  statement. The cited proposition is proved and supplied to the unconditional forms.
-- **Builds from a clean checkout.** Continuous integration builds the library and rejects warnings from its own files.
-- **Independent check of the statements.** The 5 main theorems are restated in
-  [`RotorAudit/`](RotorAudit/) using mathlib alone, one challenge file per theorem
-  ([`MainSquare`](RotorAudit/MainSquareUnconditional/Challenge.lean),
-  [`MainDegreeThree`](RotorAudit/MainDegreeThreeUnconditional/Challenge.lean),
-  [`PerturbationsSquare`](RotorAudit/PerturbationsSquareUnconditional/Challenge.lean),
-  [`PerturbationsDegreeThree`](RotorAudit/PerturbationsDegreeThreeUnconditional/Challenge.lean) and
-  [`PendantCounterexample`](RotorAudit/PendantCounterexampleUnconditional/Challenge.lean)). Each challenge
-  rebuilds the model from mathlib primitives (the rotor walk on a locally finite graph, its
-  range, circuit times and circuit ranges, recurrence, particle routings, the product law of
-  the initial rotors, total variation, doubly periodic graphs, the square lattice with its
-  clockwise mechanism, the graph `G_M`, and the cited results). The solution file proves the
-  statement from the library through its own `SolutionBasic.lean` (a verbatim copy of the
-  challenge's vocabulary) and its own bridge in `RotorAudit/Support/`, and
-  [leanprover/comparator](https://github.com/leanprover/comparator) checks that the statement
-  is proved, with only the three standard axioms, through independent implementations of the
-  Lean kernel. See [`RotorAudit/README.md`](RotorAudit/README.md) and
-  [`RotorAudit/COMPARATOR_RUNS.md`](RotorAudit/COMPARATOR_RUNS.md).
-- **Pinned toolchain and dependencies.** Lean `v4.35.0-rc2`; mathlib
-  `065356127b1dc0016f66b7283ce0ce2c4055aa55` and Lattice-Probability
-  `d36783565c4de41cce5cf079ddd5ace3efe6a8ff`, as recorded in
-  [`lean-toolchain`](lean-toolchain) and [`lake-manifest.json`](lake-manifest.json).
-- **The paper is part of the repository.** The statement map refers to the version in
-  [`paper/`](paper/), pinned to the SHA-256
-  `007634d2d82fddfd902af49c3e85168461a545224b145998100433250895a930` of `paper/rotor.tex`.
+`Rotor.lean` and `Rotor/` contain 170 Lean files with 37,541 lines, built on mathlib and
+Lattice-Probability.
 
 ## Building
 
-Install [elan](https://github.com/leanprover/elan). The toolchain is pinned in
+Install [elan](https://github.com/leanprover/elan). The toolchain (Lean `v4.35.0-rc2`) is pinned in
 [`lean-toolchain`](lean-toolchain).
 
 ```bash
-./bootstrap.sh       # fetch the Mathlib cache and build the project
-```
-
-The pinned dependencies are mathlib at `065356127b1dc0016f66b7283ce0ce2c4055aa55`
-and Lattice-Probability at `d36783565c4de41cce5cf079ddd5ace3efe6a8ff`.
-`import Rotor.MainTheoremsUnconditional` loads the unconditional limit theorems.
-
-To reproduce the axiom reports and build the comparator libraries:
-
-```bash
+./bootstrap.sh                      # fetch the Mathlib cache and build the project
 lake build Rotor.Meta.AxiomsAudit   # print the axioms of the five main theorems
 lake build RotorAudit               # the comparator challenges and solutions
 ```
 
-The checkers in `tools/` need Python 3 and PyYAML (`pip install pyyaml`).
+`import Rotor.MainTheoremsUnconditional` loads the main theorems. The dependencies are public
+repositories, pinned in [`lake-manifest.json`](lake-manifest.json):
 
-| command | what it guarantees |
-|---|---|
-| `python3 tools/check_axioms.py` | runs Lean's `#print axioms` on every node's export and reports any node whose closure contains `sorryAx`; `--emit` also rewrites each theorem node's `state:` in the manifest from the result |
-| `python3 tools/check_manifest.py` | each frozen statement's bytes match its recorded SHA-256, every file under `Rotor/Frozen/` belongs to exactly one node, and no `axiom`, `admit` or `sorryAx` token, and no unregistered `sorry`, occurs under `Rotor/` |
-| `python3 tools/check_warnings.py` | the build of `Rotor` emits no warning other than the `sorry` warnings the manifest authorizes (it authorizes none) |
-| `python3 tools/check_coverage.py` | every theorem, lemma, proposition and corollary environment in `paper/rotor.tex` is claimed by a manifest node; the paper's open problems are excluded |
-| `python3 tools/check_clauses.py` | every node that transcribes a paper statement has a recorded clause-by-clause reading against it |
-| `python3 tools/check_constants.py` | in each frozen statement, an existential constant is bound before the variables the paper says it may not depend on |
-| `python3 tools/check_exponents.py` | every exponent in a paper statement appears in its Lean statement, or the difference is recorded with its reason |
+- mathlib: `https://github.com/leanprover-community/mathlib4` at
+  `065356127b1dc0016f66b7283ce0ce2c4055aa55`;
+- Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
+  `d36783565c4de41cce5cf079ddd5ace3efe6a8ff`. It contains the percolation results the development
+  uses.
 
-Also in `tools/`: `paper_anchors.py` checks that the line ranges in the manifest match the
-paper's `\label`s (`--fix` repairs them); `paper_citations.py` does the same for the
-`rotor.tex:<a>-<b>` citations in Lean docstrings; `sync_docs.py` regenerates the marked blocks
-of this file and of `CORRESPONDENCE.md` from the manifest (`--write` applies, the bare command
-checks); `assumptions.py` regenerates `ASSUMPTIONS.md`; `certificate.py` regenerates
-`CERTIFICATE.md` (`--check` compares it with the file on disk); `freeze.py` registers or
-refreshes a node in the manifest. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for further
-building notes.
+The checkers in `tools/` need Python 3 and PyYAML (`pip install pyyaml`); for example,
+`python3 tools/check_manifest.py` checks the pinned statements and `python3 tools/check_axioms.py`
+the axioms. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for further building notes.
 
 ## Running the comparators
 
-Each comparator pair has a configuration `RotorAudit/<Pair>/comparator.json`, for `<Pair>` one
-of `MainSquare`, `MainDegreeThree`, `PerturbationsSquare`, `PerturbationsDegreeThree` and
-`PendantCounterexample`, that permits exactly `propext`, `Classical.choice` and `Quot.sound`
-and enables the independent nanoda kernel. The comparator checks that the solution proves the
-challenge statement, compares their dependency closures, and replays the proof with the Lean
-and NanoDa kernels.
-
-To run one pair locally, build `leanprover/comparator`, `lean4export`, `landrun` and
-`nanoda_lib` at the revisions pinned in
-[`.github/workflows/comparator.yml`](.github/workflows/comparator.yml) (also recorded in
-[`RotorAudit/COMPARATOR_RUNS.md`](RotorAudit/COMPARATOR_RUNS.md)), and from the repository
-root run:
+Each pair has a configuration `RotorAudit/<Pair>/comparator.json`, for `<Pair>` one of `MainSquare`,
+`MainDegreeThree`, `PerturbationsSquare`, `PerturbationsDegreeThree` and `PendantCounterexample`, or
+one of these names followed by `Unconditional`. It permits exactly `propext`, `Classical.choice` and
+`Quot.sound` and enables the nanoda kernel. Build `leanprover/comparator`, `lean4export`, `landrun`
+and `nanoda_lib` at the revisions pinned in
+[`.github/workflows/comparator.yml`](.github/workflows/comparator.yml), then run from the repository
+root
 
 ```bash
 COMPARATOR_LANDRUN=<landrun> COMPARATOR_LEAN4EXPORT=<lean4export> COMPARATOR_NANODA=<nanoda_bin> \
   lake env <comparator>/.lake/build/bin/comparator RotorAudit/<Pair>/comparator.json
 ```
 
-A pair passes when the comparator prints `Your solution is okay!`. The comparator workflow
-runs the five pairs one after the other in a single job on GitHub-hosted runners.
-
-There are two continuous-integration workflows: **CI** builds the library, builds the axiom
-audit and checks the frozen statements; **Comparator audit** checks all 5 challenge/solution
-pairs. Both run on pushes to `main` that change Lean files, `tools/`, `paper/`, `ledger/`,
-`formalization.yaml` or the build configuration, and can be started manually from the
-[Actions page](https://github.com/nitromannitol/rotor-23/actions). See
-[`CONTRIBUTING.md`](CONTRIBUTING.md) for build conventions.
+A pair passes when the comparator prints `Your solution is okay!`.
+[`RotorAudit/COMPARATOR_RUNS.md`](RotorAudit/COMPARATOR_RUNS.md) records the pins and the results.
 
 ## Repository layout
 
 ```text
-Rotor.lean                the root module, importing the whole library
+Rotor.lean                       the root module
 Rotor/
-  MainTheorems.lean       the main theorems, stated in full
-  Frozen/                 the certified statement surface, one frozen statement per file:
-                          Main/, Circuits/, Shape/, DegreeThree/, Square/
-  External/               the seven cited results, each a Prop
-  Bridge/                 the proofs of six of them: SubcriticalDecay (from the percolation
-                          library), Kingman (from Lattice-Probability), Abelian (induction
-                          on legal routings), OneCircuit (injectivity and degree counts),
-                          HolroydPropp and AngelHolroyd (walk propagation)
-  Support/                the lemmas and constructions the frozen statements are proved from
-  Meta/AxiomsAudit.lean   the axiom report, compiled by `lake build`, not imported by the root
-  Basic.lean              the square-lattice model: sites, directions, the step rule
-  Model.lean              the model on a general locally finite graph
-  Law.lean                the law of the initial rotors: product laws, the uniform law
-  Routing.lean, Traversal.lean   particle routings, traversals and departures
-  Square.lean, Periodic.lean, Pendant.lean, Percolation.lean, Dual.lean,
-  Events.lean, Exploration.lean  the square lattice, doubly periodic graphs,
-                          the graph G_M, Bernoulli bond percolation, the dual lattice,
-                          the events and the exploration of Section 5
-RotorAudit/               the mathlib-only restatements and their solutions
-  README.md               what each comparator pair checks
-  DESIGN.md               how the pairs are built: vocabulary, bridges
-  COMPARATOR_RUNS.md      the comparator pins and results
-  <Pair>/                 Challenge.lean, SolutionBasic.lean, Solution.lean, comparator.json
-  Support/                one bridge per pair, identifying the vocabulary with the library
-ASSUMPTIONS.md            the cited input and its proof (generated)
-CORRESPONDENCE.md         paper to Lean, node by node
-CERTIFICATE.md            generated record of the toolchain, the build, each node's axiom
-                          closure and the SHA-256 of each frozen statement
-ledger/manifest.yaml      one row per registered statement: hash, paper label, state
-paper/rotor.tex           the paper, pinned by the SHA-256 in ledger/manifest.yaml
-tools/                    the checkers and generators listed under Building
-bootstrap.sh              first-time setup
-formalization.yaml        machine-readable metadata: sources, models, tooling, review
-CITATION.cff              citation metadata
-CONTRIBUTING.md           building notes and the elaboration policy for new files
-.github/workflows/        build.yml (CI) and comparator.yml (the comparator audit)
-lakefile.lean, lake-manifest.json, lean-toolchain   the pinned build
+  MainTheoremsUnconditional.lean the main theorems
+  MainTheorems.lean              the forms with the domination theorem as a hypothesis, and Proposition 1.3
+  Frozen/                        the registered statements, one per file
+  External/                      the results from other works, each a Prop; LSSProved.lean
+  Bridge/                        the proofs of the other six results from other works
+  Support/                       the lemmas the statements are proved from
+  Meta/AxiomsAudit.lean          the axiom report
+  Model.lean, Square.lean, Periodic.lean, Law.lean, Pendant.lean
+                                 the model, the square lattice, doubly periodic graphs,
+                                 the laws of the rotors and the graph G_M
+RotorAudit/                      the 10 comparator pairs
+ledger/manifest.yaml             one row per registered statement: hash, paper label, state
+paper/rotor.tex                  the paper
+tools/                           the checkers
+ASSUMPTIONS.md                   the result from other works stated as a Prop, and its proof
+CORRESPONDENCE.md                paper to Lean, node by node
+CERTIFICATE.md                   the toolchain, the axioms and the hash of each registered statement
+bootstrap.sh                     first-time setup
 ```
 
 ## How this was built
