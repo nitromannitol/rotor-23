@@ -6,26 +6,28 @@ pull requests are welcome.
 ## Building locally
 
 ```bash
-./bootstrap.sh       # first time: fetch the pinned percolation dependency, get the mathlib cache, build
+./bootstrap.sh       # first time: get the mathlib cache, build
 lake build           # afterwards
 ```
 
 The toolchain is pinned in `lean-toolchain`. The production build is required to emit no Lean
-or linter warnings (`python3 tools/check_warnings.py`). The five mathlib-only files
+or linter warnings (`python3 tools/check_warnings.py`). The ten mathlib-only files
 `RotorAudit/*/Challenge.lean` are the only files with a `sorry`: each contains one documented
 statement-level `sorry`, checked against its completed solution by `leanprover/comparator`.
 `lake build Rotor` builds the library and `lake build RotorAudit` the comparator libraries.
-The percolation dependency `PercolationContinuity` is pinned to a commit that is not reachable
-from any branch tip of its repository, so `bootstrap.sh` fetches it by hash; see the README.
+Lake fetches the dependencies at the commits pinned in `lake-manifest.json`: mathlib, and
+[Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability), which contains the
+percolation results the development uses.
 
 ## The main results and the axiom audit
 
-The main results `Rotor.main_square`, `Rotor.main_degree_three`, `Rotor.perturbations_square`,
-`Rotor.perturbations_degree_three` and `Rotor.pendant_counterexample` are in
-`Rotor/MainTheorems.lean`. To print their axiom reports:
+The main results are in `Rotor/MainTheoremsUnconditional.lean`, and Proposition 1.3
+(`Rotor.pendant_counterexample`) is in `Rotor/MainTheorems.lean`, which also states Theorem 1.1
+and Proposition 1.2 with the domination theorem of Liggett, Schonmann and Stacey as a hypothesis.
+To print their axiom reports:
 
 ```bash
-lake build Rotor.Meta.AxiomsAudit   # the five main theorems
+lake build Rotor.Meta.AxiomsAudit   # the main theorems
 python3 tools/check_axioms.py       # the axiom closure of every registered node
 ```
 
@@ -85,11 +87,11 @@ missing tool or a failed kernel check is a failure.
 
 ## Continuous integration
 
-- `build.yml` (**CI**) fetches the pinned percolation dependency, builds the library and
+- `build.yml` (**CI**) gets the mathlib cache, builds the library and
   rejects any warning or `sorry` warning, builds the axiom audit module, and runs
   `tools/check_manifest.py`.
 - `comparator.yml` (**Comparator audit**) builds `RotorAudit` and runs the comparator on all
-  five pairs.
+  ten pairs.
 
 Both run on pushes to `main` that change Lean files, `tools/`, `paper/`, `ledger/`,
 `formalization.yaml` or the build configuration, and can be started manually.
