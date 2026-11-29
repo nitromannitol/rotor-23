@@ -209,7 +209,7 @@ repositories, pinned in [`lake-manifest.json`](lake-manifest.json):
 - mathlib: `https://github.com/leanprover-community/mathlib4` at
   `065356127b1dc0016f66b7283ce0ce2c4055aa55`;
 - Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
-  `d36783565c4de41cce5cf079ddd5ace3efe6a8ff`. It contains the percolation results the development
+  `4813e841be22ce80bb1ad2d24ba606a63eb98b8a`. It contains the percolation results the development
   uses.
 
 The checkers in `tools/` need Python 3 and PyYAML (`pip install pyyaml`); for example,

@@ -42,7 +42,7 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       The shared library Lattice-Probability (pinned git dependency at commit
-      d36783565c4de41cce5cf079ddd5ace3efe6a8ff).  It supplies Kingman's
+      4813e841be22ce80bb1ad2d24ba606a63eb98b8a).  It supplies Kingman's
       subadditive ergodic theorem (LatticeProb.Prob.Kingman).
 
 status:
