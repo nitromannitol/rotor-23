@@ -4,6 +4,7 @@ import Rotor.Frozen.Unconditional.MainDegreeThreeUnconditional
 import Rotor.Frozen.Unconditional.PerturbationsSquareUnconditional
 import Rotor.Frozen.Unconditional.PerturbationsDegreeThreeUnconditional
 import Rotor.MainTheoremsUnconditional
+import Rotor.Support.CircuitDomainIterate
 
 /-!
 # Axioms audit
@@ -12,7 +13,9 @@ Building this module prints the axiom dependencies of the five main theorems
 of `Rotor/MainTheorems.lean`.  Each must report exactly the three standard
 foundational axioms of Mathlib: `propext`, `Classical.choice`, `Quot.sound`.
 
-The unconditional forms use the proved domination theorem.
+The unconditional forms use the proved domination theorem. The audit also covers circuit
+ranges at finite completion times, the circuit map on its terminating domain, and their
+relation in Proposition 2.4.
 
 This file is not imported by the library root; the report runs when it is built
 explicitly (`lake build Rotor.Meta.AxiomsAudit`), as continuous integration
@@ -36,3 +39,16 @@ does on every push.
 #print axioms Rotor.Frozen.main_degree_three_unconditional
 #print axioms Rotor.Frozen.perturbations_square_unconditional
 #print axioms Rotor.Frozen.perturbations_degree_three_unconditional
+
+#print axioms Rotor.circuitMap
+#print axioms Rotor.circuitMap_eq_Φ
+#print axioms Rotor.circuitMap_eq_union_toFinset
+#print axioms Rotor.isComplete_of_eq_outside
+#print axioms Rotor.terminates_of_eq_outside
+#print axioms Rotor.circuitMap_eq_of_eq_outside
+#print axioms Rotor.circuitRange
+#print axioms Rotor.circuitRange_eq_A
+#print axioms Rotor.circuitRange_exists_least
+#print axioms Rotor.T_zero_lt_top
+#print axioms Rotor.circuitRange_zero
+#print axioms Rotor.circuitRange_succ_eq_circuitMap
