@@ -108,8 +108,8 @@ def status_block(nodes: list[dict]) -> str:
     parts = [f"{len(theorems)} theorems, all proved"]
     for n in cited:
         if n.get("proved_by"):
-            parts.append(f"a result from other works stated as the Lean proposition "
-                         f"`{n['export']}`, proved by `{n['proved_by']}`")
+            parts.append(f"a result from other works, `{n['export']}`, "
+                         f"proved by `{n['proved_by']}`")
         else:
             parts.append(f"a result from other works stated as the Lean proposition "
                          f"`{n['export']}` and taken as a hypothesis")
