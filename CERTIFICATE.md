@@ -32,7 +32,7 @@ See [`Rotor.Frozen.perturbations_square`](Rotor/Frozen/Main/PerturbSquare.lean);
 | Lean toolchain | `leanprover/lean4:v4.35.0-rc2` |
 | Mathlib revision | `065356127b1dc0016f66b7283ce0ce2c4055aa55` |
 | Paper (`paper/rotor.tex`) SHA-256 | `007634d2d82fddfd902af49c3e85168461a545224b145998100433250895a930` |
-| Build | succeeded, 9185 jobs |
+| Build | succeeded, 9188 jobs |
 | Build warnings | 0 |
 | Generated | 2026-11-19 |
 
