@@ -58,6 +58,7 @@ import Rotor.Support.CircuitIterateDomain
 import Rotor.Support.CircuitMapDomain
 import Rotor.Support.CircuitRangeDomain
 import Rotor.Support.Passage
+import Rotor.Support.PassageDomain
 import Rotor.Support.EulerPath
 import Rotor.Support.DecreasingPositionsI
 import Rotor.Support.DecreasingPositionsII

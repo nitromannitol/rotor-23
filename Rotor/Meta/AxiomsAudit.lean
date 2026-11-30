@@ -6,6 +6,7 @@ import Rotor.Frozen.Unconditional.PerturbationsDegreeThreeUnconditional
 import Rotor.MainTheoremsUnconditional
 import Rotor.Support.CircuitDomainIterate
 import Rotor.Support.CircuitIterateDomain
+import Rotor.Support.PassageDomain
 
 /-!
 # Axioms audit
@@ -57,3 +58,7 @@ does on every push.
 #print axioms Rotor.circuitMapIterate_zero
 #print axioms Rotor.circuitMapIterate_succ
 #print axioms Rotor.circuitRange_eq_circuitMapIterate
+#print axioms Rotor.iteratesDefined_of_allTerminate
+#print axioms Rotor.isLeast_circuitMapIterate
+#print axioms Rotor.passage_circuitRange
+#print axioms Rotor.decreasing_positions_circuitMapIterate
