@@ -9,12 +9,10 @@ A Lean 4 formalization of the paper
 > [*Eulerian walkers on `ℤ²` have range exponent `2/3`*](https://arxiv.org/abs/2608.23545),
 > arXiv:2608.23545 (2026).
 
-The rotor walk is a deterministic relative of simple random walk. The paper proves that, started from
-independent uniformly random rotors on `ℤ²` or on a doubly periodic plane graph of maximum degree three,
-it is recurrent, it visits of order `t^{2/3}` sites by time `t`, and these sites, scaled by `t^{-1/3}`,
-converge to a deterministic convex shape. Every theorem, lemma and proposition of the paper is proved in
-Lean, with only the standard axioms. The results from other works that the proofs use are proved too,
-so nothing is assumed beyond the setting of the paper.
+At each step the walker turns the arrow at its site to the next outgoing edge in a fixed cyclic order and follows that edge.
+On the square lattice it turns clockwise. The initial arrows are independent and uniform.
+The paper proves recurrence, a range of order $t^{2/3}$ after $t$ steps, and convergence of the rescaled range to a deterministic convex set.
+It also proves these results on doubly periodic plane graphs of maximum degree three. Lean proves every numbered result under the paper's hypotheses.
 
 ## The paper
 
