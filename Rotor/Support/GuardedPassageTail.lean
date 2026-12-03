@@ -50,7 +50,7 @@ theorem guarded_passage_tail [G.LocallyFinite] (π : Mechanism G)
       μ {ρ | (τ π ρ x y : ℝ) ≤ a * G.dist x y} := by
     apply measure_congr
     filter_upwards [path_reduction_i π hFLP hAb hHP hG μ η hη hcrit] with ρ hρ
-    exact mem_guardedPassageEvent_iff π hG ρ hρ.1 a x y
+    exact propext (mem_guardedPassageEvent_iff π hG ρ hρ.1 a x y)
   convert htail using 1
   funext R
   simp only [hmeasure]
