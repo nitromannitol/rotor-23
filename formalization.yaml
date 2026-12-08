@@ -18,7 +18,13 @@ project:
     pairs are provided under RotorAudit/.
   authors:
     - "Ahmed Bou-Rabee"
+  responsible_maintainers:
+    - "Ahmed Bou-Rabee"
   license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60K35", "05C81", "82C20", "60G50", "82B43"]
 
 sources:
   - title: "Eulerian walkers on Z^2 have range exponent 2/3"
