@@ -222,8 +222,7 @@ theorem rightPt_reach_consecutive {c : List Site} (h : IsSimpleClosed c) {p z q 
 /-- Consecutive steps of a walk share a vertex. -/
 theorem steps_consecutive {c : List Site} (i : ℕ) (hi : i + 1 < (steps c).length) :
     ((steps c)[i]).2 = ((steps c)[i + 1]).1 := by
-  unfold steps at hi ⊢
-  simp only [List.getElem_zip, List.getElem_tail]
+  simp only [steps, List.getElem_zip, List.getElem_tail]
 
 /-- Any two left points of `c` are connected off `dbl c`. -/
 theorem leftPt_reach {c : List Site} (h : IsSimpleClosed c) :
