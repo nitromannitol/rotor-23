@@ -1,6 +1,10 @@
-import Rotor.Support.PassageArray
-import Rotor.Support.ChainWeight
-import Rotor.Support.BlockGeom
+module
+
+public import Rotor.Support.PassageArray
+public import Rotor.Support.ChainWeight
+public import Rotor.Support.BlockGeom
+
+@[expose] public section
 
 /-!
 # Invariance and ergodicity of product laws under the lattice
@@ -379,7 +383,5 @@ theorem uniformLaw_ergodic (π : Mechanism G) : P.Ergodic (uniformLaw π) :=
 end DoublyPeriodic
 
 end Ergodic
-
-
 
 end Rotor

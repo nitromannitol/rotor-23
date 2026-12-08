@@ -1,7 +1,11 @@
-import Rotor.External.SubcriticalDecay
-import LatticeProb.Percolation.FormalMath.Literature.KestenTheoremProofs
-import LatticeProb.Percolation.FormalMath.Literature.SharpnessDCTProofs
-import LatticeProb.Percolation.FormalMath.Literature.BondPercolationSymmetry
+module
+
+public import Rotor.External.SubcriticalDecay
+public import LatticeProb.Percolation.FormalMath.Literature.KestenTheoremProofs
+public import LatticeProb.Percolation.FormalMath.Literature.SharpnessDCTProofs
+public import LatticeProb.Percolation.FormalMath.Literature.BondPercolationSymmetry
+
+@[expose] public section
 
 /-!
 # Kesten's exponential decay from the percolation library

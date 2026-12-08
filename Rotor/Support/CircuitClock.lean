@@ -6,8 +6,12 @@ exactly `deg(x)` times from each `x ∈ A_n` and every departure leaves a vertex
 `A_{n+1}`, which is the squeeze; with the second assumed asymptotic, summing gives
 `T(n) = βn³/3 + o(n³)`."
 -/
-import Rotor.Support.Passage
-import Rotor.Periodic
+module
+
+public import Rotor.Support.Passage
+public import Rotor.Periodic
+
+@[expose] public section
 
 open Rotor Filter Topology
 open scoped Pointwise

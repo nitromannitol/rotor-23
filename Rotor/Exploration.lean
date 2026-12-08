@@ -29,7 +29,11 @@ The depth-first exploration of the dual configuration, `rotor.tex:1870-1900`
   the complement of the visited set" is reachability in the subgraph of
   the dual lattice induced on the unvisited faces.
 -/
-import Rotor.Dual
+module
+
+public import Rotor.Dual
+
+@[expose] public section
 
 /-!
 # The depth-first exploration of the dual configuration

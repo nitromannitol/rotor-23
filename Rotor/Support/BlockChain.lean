@@ -4,7 +4,11 @@ the same block or in king-adjacent blocks; removing repetitions and erasing loop
 duplicate-free king path of block indices, in the order of visits, from the block of the first
 vertex to the block of the last, of length at least the sup-distance between them.
 -/
-import Rotor.Support.KingPaths
+module
+
+public import Rotor.Support.KingPaths
+
+@[expose] public section
 
 /-!
 # Coarse king paths of block indices

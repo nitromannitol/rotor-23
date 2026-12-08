@@ -1,8 +1,12 @@
-import Rotor.MainTheoremsUnconditional
-import Mathlib
-import Rotor.MainTheorems
-import RotorAudit.MainDegreeThree.SolutionBasic
-import RotorAudit.Support.MainDegreeThreeBridge
+module
+
+public import Rotor.MainTheoremsUnconditional
+public import Mathlib
+public import Rotor.MainTheorems
+public import RotorAudit.MainDegreeThree.SolutionBasic
+public import RotorAudit.Support.MainDegreeThreeBridge
+
+@[expose] public section
 
 /-!
 # Unconditional comparator solution: MainDegreeThree

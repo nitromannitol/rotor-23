@@ -12,8 +12,12 @@
    failures of the live condition.  The bounded degree of `G`, the criterion,
    and a union bound give (ii)."
 -/
-import Rotor.Support.LiveRecurrence
-import Rotor.Events
+module
+
+public import Rotor.Support.LiveRecurrence
+public import Rotor.Events
+
+@[expose] public section
 
 /-!
 # Path reduction, parts (i) and (ii)

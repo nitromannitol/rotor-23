@@ -6,9 +6,13 @@ intersections over lists and finite sets of vertices then keep
 measurability.  `rotor.tex:810-813`: "As `G` is countable, the event that
 the boundary routing of every nonempty finite set terminates is measurable."
 -/
-import Rotor.Support.Equivariance
-import Rotor.Support.PathReductionI
-import Rotor.Law
+module
+
+public import Rotor.Support.Equivariance
+public import Rotor.Support.PathReductionI
+public import Rotor.Law
+
+@[expose] public section
 
 open Finset MeasureTheory
 

@@ -1,4 +1,8 @@
-import Rotor.Support.ContourCases
+module
+
+public import Rotor.Support.ContourCases
+
+@[expose] public section
 
 /-!
 # The active-list proof term for Lemma 5.5
@@ -151,6 +155,5 @@ theorem square_active_list_proof (f d : Site) (hd : squareGraph.Adj f (f + d))
   rcases h with hW | hS
   · exact active_list_W f hd' ρ n he hW
   · exact active_list_S f hd' ρ n he hS
-
 
 end Rotor

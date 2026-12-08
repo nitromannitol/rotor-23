@@ -11,8 +11,12 @@ The directional limits of the passage time, from Kingman's theorem
 The limit is made deterministic by the invariance of the law under the whole
 lattice (`rotor.tex:1036-1040`).
 -/
-import Rotor.Support.Measurability
-import Rotor.External.Kingman
+module
+
+public import Rotor.Support.Measurability
+public import Rotor.External.Kingman
+
+@[expose] public section
 
 open Finset MeasureTheory Filter Topology
 

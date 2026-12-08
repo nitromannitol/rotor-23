@@ -5,7 +5,11 @@ lattice vectors embed with comparable Euclidean norm, and the orbit
 representatives lie at bounded distance from any base point.  Support for
 `prop:passage-limit`.
 -/
-import Rotor.Support.Equivariance
+module
+
+public import Rotor.Support.Equivariance
+
+@[expose] public section
 
 /-!
 # Geometry of a doubly periodic graph

@@ -1,4 +1,8 @@
-import Rotor.Support.ContourCtx
+module
+
+public import Rotor.Support.ContourCtx
+
+@[expose] public section
 
 /-!
 # Lemma 5.5: the `S` and `W` contour cases
@@ -558,6 +562,5 @@ theorem active_list_W (f : Site) {d : Site} (hd : IsUnit d) (ρ : Config squareG
   have := c.active_eq
   rw [he] at this
   simpa using this
-
 
 end Rotor

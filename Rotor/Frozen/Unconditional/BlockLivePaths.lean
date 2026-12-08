@@ -1,5 +1,9 @@
-import Rotor.Frozen.Shape.BlockLivePaths
-import Rotor.External.LSSProved
+module
+
+public import Rotor.Frozen.Shape.BlockLivePaths
+public import Rotor.External.LSSProved
+
+@[expose] public section
 
 /-! # Unconditional block live-path criterion -/
 

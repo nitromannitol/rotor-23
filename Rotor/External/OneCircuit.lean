@@ -20,7 +20,11 @@ unconditionally, by an injectivity argument on the walk's traversed edges
 together with incoming/outgoing degree counts at circuit times; the ledger
 node `ext-one-circuit` registers that proof.
 -/
-import Rotor.Traversal
+module
+
+public import Rotor.Traversal
+
+@[expose] public section
 
 /-!
 # External input: FLP's one-circuit property

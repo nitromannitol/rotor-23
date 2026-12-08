@@ -6,7 +6,11 @@ and subadditivity makes it convex.  Comparing `τ(o,·)` with `μ` through the u
 and applying the passage-ball identity gives the sandwich for all large `n`, from which the
 Hausdorff convergence follows."
 -/
-import Rotor.Support.PassageUniform
+module
+
+public import Rotor.Support.PassageUniform
+
+@[expose] public section
 
 open Rotor MeasureTheory Filter Topology
 open scoped Pointwise

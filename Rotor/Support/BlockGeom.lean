@@ -5,7 +5,11 @@ every vertex lies in exactly one block; adjacent vertices lie in blocks whose in
 uniform in `z`; the enlarged blocks of indices at distance at least three are disjoint.
 Support for `lem:block-live-paths`.
 -/
-import Rotor.Support.PathReductionIII
+module
+
+public import Rotor.Support.PathReductionIII
+
+@[expose] public section
 
 /-!
 # Geometry of the blocks `Q_z` and `Q_z⁺`

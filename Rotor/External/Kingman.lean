@@ -16,7 +16,11 @@ unconditionally from the shared library `Lattice-Probability`
 (`LatticeProb.Prob.Kingman`); the ledger node `ext-kingman` registers that
 proof.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Kingman's subadditive ergodic theorem

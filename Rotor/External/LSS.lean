@@ -11,7 +11,11 @@ Domination is stated through increasing events: every increasing measurable
 event has no larger probability under the field than under the product of
 Bernoulli(1/8) laws.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The Liggett--Schonmann--Stacey domination input

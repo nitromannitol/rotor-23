@@ -1,12 +1,16 @@
-import Rotor.Frozen.Unconditional.BlockLivePaths
-import Rotor.Frozen.Unconditional.MainSquareUnconditional
-import Rotor.Frozen.Unconditional.MainDegreeThreeUnconditional
-import Rotor.Frozen.Unconditional.PerturbationsSquareUnconditional
-import Rotor.Frozen.Unconditional.PerturbationsDegreeThreeUnconditional
-import Rotor.MainTheoremsUnconditional
-import Rotor.Support.CircuitDomainIterate
-import Rotor.Support.CircuitIterateDomain
-import Rotor.Support.PassageDomain
+module
+
+public import Rotor.Frozen.Unconditional.BlockLivePaths
+public import Rotor.Frozen.Unconditional.MainSquareUnconditional
+public import Rotor.Frozen.Unconditional.MainDegreeThreeUnconditional
+public import Rotor.Frozen.Unconditional.PerturbationsSquareUnconditional
+public import Rotor.Frozen.Unconditional.PerturbationsDegreeThreeUnconditional
+public import Rotor.MainTheoremsUnconditional
+public import Rotor.Support.CircuitDomainIterate
+public import Rotor.Support.CircuitIterateDomain
+public import Rotor.Support.PassageDomain
+
+@[expose] public section
 
 /-!
 # Axioms audit

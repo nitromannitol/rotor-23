@@ -13,7 +13,11 @@ out-degree, then some path `x₀, …, x_m = y` with `x₀ ∈ S`, `x_i ∉ S` f
 `i ≥ 1`, and all `(x_i, x_{i+1}) ∈ E`, exists.  Induction on `|E|`: an in-edge
 `(u, y)` with `u ∉ S` is removed, moving the excess to `u`.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # A path to a vertex of excess in-degree
@@ -157,8 +161,6 @@ theorem IsEPath.append {E : Finset (V × V)} {S : Finset V} {l : List V} {u : V}
       rw [h.last, Option.mem_def, Option.some_inj] at ha
       rw [List.head?_singleton, Option.mem_def, Option.some_inj] at hb
       subst ha; subst hb; exact he }
-
-
 
 /-- The path lemma. -/
 theorem exists_epath (E : Finset (V × V)) (S : Finset V) (y : V) (hy : y ∉ S)

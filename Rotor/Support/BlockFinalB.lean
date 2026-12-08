@@ -3,7 +3,11 @@ Analytic constants for the block estimate: the criterion follows from an eventua
 uniform in the directed edge; the choice of `η` with `s^{-η} (7/8)^{c₁} < 1`
 (`rotor.tex:1274`: "Choosing `η log(1/s) < γ`"); and the geometric decay of the bound.
 -/
-import Rotor.Events
+module
+
+public import Rotor.Events
+
+@[expose] public section
 
 /-!
 # Analytic constants for the block estimate

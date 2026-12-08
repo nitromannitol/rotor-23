@@ -21,12 +21,16 @@ proved in this repository (`Rotor/Bridge/`, `Rotor/External/LSSProved.lean`), as
 "Throughout this section, `G` is infinite, connected, and locally finite, the rotor
 mechanism and initial rotor configuration are fixed and arbitrary").
 -/
-import Rotor.Traversal
-import Rotor.Support.DecreasingPositionsII
-import Rotor.External.OneCircuit
-import Rotor.External.Abelian
-import Rotor.External.HolroydPropp
-import Rotor.Bridge.Abelian
+module
+
+public import Rotor.Traversal
+public import Rotor.Support.DecreasingPositionsII
+public import Rotor.External.OneCircuit
+public import Rotor.External.Abelian
+public import Rotor.External.HolroydPropp
+public import Rotor.Bridge.Abelian
+
+@[expose] public section
 
 /-!
 # Decreasing positions

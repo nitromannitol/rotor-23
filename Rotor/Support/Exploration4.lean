@@ -1,5 +1,9 @@
-import Rotor.Support.QueryAtoms
-import Rotor.Support.StepProb
+module
+
+public import Rotor.Support.QueryAtoms
+public import Rotor.Support.StepProb
+
+@[expose] public section
 
 /-!
 # The reached-set exploration
@@ -110,7 +114,6 @@ noncomputable def qProc (o x : V) : QueryProcess G (QueueState V) where
   read_step := by
     intro ρ ρ' s _
     rw [qStep_hist, qStep_hist]
-
 
 section Run
 

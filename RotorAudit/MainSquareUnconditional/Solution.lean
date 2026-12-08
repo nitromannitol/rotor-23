@@ -1,8 +1,12 @@
-import Rotor.MainTheoremsUnconditional
-import Mathlib
-import Rotor.MainTheorems
-import RotorAudit.MainSquare.SolutionBasic
-import RotorAudit.Support.MainSquareBridge
+module
+
+public import Rotor.MainTheoremsUnconditional
+public import Mathlib
+public import Rotor.MainTheorems
+public import RotorAudit.MainSquare.SolutionBasic
+public import RotorAudit.Support.MainSquareBridge
+
+@[expose] public section
 
 /-!
 # Unconditional comparator solution: MainSquare

@@ -15,11 +15,15 @@ The `External.*` hypotheses are the cited results the paper's proof uses; each i
 proved in this repository (`Rotor/Bridge/`, `Rotor/External/LSSProved.lean`), as
 `ASSUMPTIONS.md` and `CORRESPONDENCE.md` record.
 -/
-import Rotor.Traversal
-import Rotor.External.OneCircuit
-import Rotor.External.Abelian
-import Rotor.External.HolroydPropp
-import Rotor.Bridge.OneCircuit
+module
+
+public import Rotor.Traversal
+public import Rotor.External.OneCircuit
+public import Rotor.External.Abelian
+public import Rotor.External.HolroydPropp
+public import Rotor.Bridge.OneCircuit
+
+@[expose] public section
 
 /-!
 # The one-circuit theorem

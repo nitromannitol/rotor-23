@@ -1,6 +1,10 @@
-import Rotor.Frozen.Circuits.CircuitIterate
-import Rotor.Support.CircuitMapDomain
-import Rotor.Support.CircuitRangeDomain
+module
+
+public import Rotor.Frozen.Circuits.CircuitIterate
+public import Rotor.Support.CircuitMapDomain
+public import Rotor.Support.CircuitRangeDomain
+
+@[expose] public section
 
 /-!
 # Circuit iteration on the source domains

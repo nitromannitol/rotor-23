@@ -9,7 +9,11 @@ from `U` into each vertex, and no edge is traversed twice).  The abelian
 property then makes every complete `U`-routing actuate every vertex outside
 `U` that the `S`-routing actuates.
 -/
-import Rotor.Support.BoundaryRouting
+module
+
+public import Rotor.Support.BoundaryRouting
+
+@[expose] public section
 
 open Finset
 

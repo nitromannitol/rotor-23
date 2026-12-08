@@ -1,6 +1,10 @@
-import Rotor.Support.ExplProb
-import Rotor.Support.ExplCover
-import Rotor.Frozen.Square.Exploration
+module
+
+public import Rotor.Support.ExplProb
+public import Rotor.Support.ExplCover
+public import Rotor.Frozen.Square.Exploration
+
+@[expose] public section
 
 /-!
 # The probability of a history of forced and nonforced tests
@@ -660,6 +664,5 @@ theorem escape (f : Site) {d : Site} (hd : IsUnit d) {h h' : List Bool} (hp : h 
     rw [forcedCount_eq_of_stuck f d hρ hs] at hK
     have : N ≤ (replay f d h').forced := by exact_mod_cast hK
     omega
-
 
 end Rotor

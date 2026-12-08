@@ -1,5 +1,9 @@
-import Rotor.Support.PendantInduced
-import Rotor.Support.Excursion
+module
+
+public import Rotor.Support.PendantInduced
+public import Rotor.Support.Excursion
+
+@[expose] public section
 
 /-!
 # Counting bound for the pendant counterexample
@@ -233,6 +237,5 @@ theorem measure_badEvent_lt_one (hM : 50331645 ≤ M) (o : Site) :
     uniformLaw (pendantMech M) (badEvent M o) < 1 :=
   (measure_badEvent_le M hM o).trans_lt
     (pow_lt_one₀ (zero_le) (ENNReal.inv_lt_one.2 one_lt_two) (by norm_num))
-
 
 end Rotor

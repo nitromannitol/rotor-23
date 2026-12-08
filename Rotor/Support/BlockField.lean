@@ -5,11 +5,15 @@ independently with probability `s`."  Part one: events determined by finitely ma
 coordinates, independence under a pushforward, the pair space of rotors and marks, and the
 independence of functions of disjoint coordinate sets on it.
 -/
-import Rotor.Support.BlockGeom
-import Rotor.Support.ProductTools
-import Rotor.Support.TVTools
-import Rotor.Events
-import Rotor.External.LSS
+module
+
+public import Rotor.Support.BlockGeom
+public import Rotor.Support.ProductTools
+public import Rotor.Support.TVTools
+public import Rotor.Events
+public import Rotor.External.LSS
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal

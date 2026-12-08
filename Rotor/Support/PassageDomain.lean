@@ -1,6 +1,10 @@
-import Rotor.Support.CircuitIterateDomain
-import Rotor.Frozen.Circuits.Passage
-import Rotor.Frozen.Circuits.DecreasingPositions
+module
+
+public import Rotor.Support.CircuitIterateDomain
+public import Rotor.Frozen.Circuits.Passage
+public import Rotor.Frozen.Circuits.DecreasingPositions
+
+@[expose] public section
 
 /-!
 # Passage times and paths on circuit domains

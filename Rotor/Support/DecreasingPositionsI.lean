@@ -16,8 +16,12 @@ from `S` to `y`.
    edges out of `x_i` form an initial segment of the cyclic order, so
    `x_i → x_{i+1}` precedes `x_i → x_{i-1}` in that order."
 -/
-import Rotor.Support.EulerPath
-import Rotor.Support.Passage
+module
+
+public import Rotor.Support.EulerPath
+public import Rotor.Support.Passage
+
+@[expose] public section
 
 /-!
 # Decreasing positions, part (i)

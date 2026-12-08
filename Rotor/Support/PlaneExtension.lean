@@ -5,7 +5,11 @@ of `prop:passage-limit` (`rotor.tex:1108-1110`): the limit along the integer mul
 of the coordinate vector of a point exists by Fekete's lemma, the floor errors are bounded,
 and the resulting function is Lipschitz.
 -/
-import Rotor.Support.LatticeGeom
+module
+
+public import Rotor.Support.LatticeGeom
+
+@[expose] public section
 
 /-!
 # Extending a subadditive lattice function to the plane

@@ -1,5 +1,9 @@
-import Rotor.MainTheorems
-import Rotor.External.LSSProved
+module
+
+public import Rotor.MainTheorems
+public import Rotor.External.LSSProved
+
+@[expose] public section
 
 /-!
 # Main results without the domination hypothesis

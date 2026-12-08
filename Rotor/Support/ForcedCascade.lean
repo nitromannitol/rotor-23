@@ -1,5 +1,9 @@
-import Rotor.Support.HistoryProb
-import Rotor.Support.ActiveListLemma
+module
+
+public import Rotor.Support.HistoryProb
+public import Rotor.Support.ActiveListLemma
+
+@[expose] public section
 
 /-!
 # The cascade of forced tests
@@ -442,6 +446,5 @@ theorem square_forced_tests_proof (f d : Site) (hd : squareGraph.Adj f (f + d)) 
           _ = (3 / 4 : ℝ) ^ ((m : ℝ) / 3) / (3 / 4) ^ (1 : ℝ) := Real.rpow_sub hb0 _ _
           _ = (4 / 3) * (3 / 4) ^ ((m : ℝ) / 3) := by
               rw [Real.rpow_one]; ring
-
 
 end Rotor

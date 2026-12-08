@@ -1,7 +1,11 @@
-import Rotor.Support.Separation
-import Rotor.Support.SectorFacts
-import Rotor.Support.ExplCover
-import Rotor.Support.ExplChain
+module
+
+public import Rotor.Support.Separation
+public import Rotor.Support.SectorFacts
+public import Rotor.Support.ExplCover
+public import Rotor.Support.ExplChain
+
+@[expose] public section
 
 /-!
 # The closed curve and open path of the active list
@@ -976,7 +980,5 @@ theorem pathP_step_tested {f d : Site} {s : ExplState} {xs : List Site}
       subst h2
       exact Or.inl (h.tree (k - 1) _ _ (List.getElem?_eq_getElem (by omega))
         (by rw [show k - 1 + 1 = k by omega]; exact List.getElem?_eq_getElem hk))
-
-
 
 end Rotor

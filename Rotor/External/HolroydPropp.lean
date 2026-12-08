@@ -12,7 +12,11 @@ proves it unconditionally, by propagating infinitely-many-visits along a walk
 between any two vertices of the (preconnected) graph; the ledger node
 `ext-holroyd-propp` registers that proof.
 -/
-import Rotor.Model
+module
+
+public import Rotor.Model
+
+@[expose] public section
 
 /-!
 # Holroyd--Propp Lemma 6 as a proposition

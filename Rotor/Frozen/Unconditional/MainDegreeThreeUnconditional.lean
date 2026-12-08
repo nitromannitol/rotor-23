@@ -1,4 +1,8 @@
-import Rotor.MainTheoremsUnconditional
+module
+
+public import Rotor.MainTheoremsUnconditional
+
+@[expose] public section
 
 /-! # Unconditional form of the rotor theorem -/
 

@@ -34,7 +34,11 @@ How the paper's objects are modelled here:
 - The total variation distance between two laws on a finite set is
   `sup_s |μ s - ν s|` over all subsets, as a real number.
 -/
-import Rotor.Law
+module
+
+public import Rotor.Law
+
+@[expose] public section
 
 /-!
 # Doubly periodic graphs and mechanisms

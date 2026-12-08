@@ -1,4 +1,8 @@
-import Rotor.Support.WalkBasics
+module
+
+public import Rotor.Support.WalkBasics
+
+@[expose] public section
 
 /-!
 # Circuit ranges at finite completion times

@@ -6,7 +6,11 @@ pointwise inside the lower bound of the section, so no measurable selection is n
 event that some witness has all its failures marked is measurable as a countable union over
 lists, and its section at almost-live rotors contains the marks covering one witness.
 -/
-import Rotor.Support.BlockField
+module
+
+public import Rotor.Support.BlockField
+
+@[expose] public section
 
 /-!
 # Marking the failures of an almost-live witness

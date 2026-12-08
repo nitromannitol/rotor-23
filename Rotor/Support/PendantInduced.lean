@@ -1,5 +1,9 @@
-import Rotor.Support.PendantBasics
-import Rotor.Support.WalkBasics
+module
+
+public import Rotor.Support.PendantBasics
+public import Rotor.Support.WalkBasics
+
+@[expose] public section
 
 /-!
 # The induced walk on `ℤ²` from the walk on `G_M`
@@ -472,6 +476,5 @@ theorem not_recurrent_of_no_return (h : ∀ s, 1 ≤ s → Ysq M ρ o s ≠ o) :
   exact this ((Set.finite_Iic _).subset (visits_subset_of_no_return M ρ o h))
 
 end Simulation
-
 
 end Rotor

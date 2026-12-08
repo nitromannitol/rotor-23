@@ -8,8 +8,12 @@ extends to the plane (`Support/PlaneExtension`), and for a lattice point `w` at 
 the passage time to `w` is within `O(n)` of the passage time along a direction from a
 finite set, where the directional limit is uniform.
 -/
-import Rotor.Support.PassageArray
-import Rotor.Support.PlaneExtension
+module
+
+public import Rotor.Support.PassageArray
+public import Rotor.Support.PlaneExtension
+
+@[expose] public section
 
 /-!
 # Uniform convergence to the passage function

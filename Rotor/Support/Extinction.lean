@@ -1,4 +1,8 @@
-import Rotor.Support.FreshTime
+module
+
+public import Rotor.Support.FreshTime
+
+@[expose] public section
 
 /-!
 # Almost-sure extinction of the exploration
@@ -848,7 +852,5 @@ theorem measure_reach_all (hox : G.Adj o x) (h3 : ∀ v : V, G.degree v ≤ 3) :
     _ = (N : ENNReal)⁻¹ := add_zero _
 
 end Blocks
-
-
 
 end Rotor

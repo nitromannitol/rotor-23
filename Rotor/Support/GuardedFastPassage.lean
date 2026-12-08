@@ -1,5 +1,9 @@
-import Rotor.Support.PathReductionI
-import Rotor.Support.PassageDomain
+module
+
+public import Rotor.Support.PathReductionI
+public import Rotor.Support.PassageDomain
+
+@[expose] public section
 
 /-!
 # Fast passage on guarded circuit-map iterates

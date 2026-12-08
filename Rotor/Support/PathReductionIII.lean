@@ -7,9 +7,13 @@ large `n`.  Hence `eq:criterion-passage` gives `P{τ(o,o+nz)/n ≤ b} → 0`.  S
 `τ(o,o+nz)/n → μ(z)` in probability, `μ(z) ≥ b`.  Letting `b ↑ aC⁻¹|z|` gives
 `μ(z) ≥ aC⁻¹|z|`, and homogeneity and continuity extend this to `ℝ²`."
 -/
-import Rotor.Support.PathReductionI
-import Rotor.Support.CircuitShape
-import Rotor.Support.CircuitClock
+module
+
+public import Rotor.Support.PathReductionI
+public import Rotor.Support.CircuitShape
+public import Rotor.Support.CircuitClock
+
+@[expose] public section
 
 open Rotor MeasureTheory Filter Topology
 open scoped Pointwise ENNReal

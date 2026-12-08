@@ -12,7 +12,11 @@ proves it unconditionally from the percolation library
 `PercolationContinuity`; the ledger node `ext-subcritical-decay` registers
 that proof.
 -/
-import Rotor.Percolation
+module
+
+public import Rotor.Percolation
+
+@[expose] public section
 
 /-!
 # Kesten's exponential decay below the critical bond probability

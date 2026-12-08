@@ -13,7 +13,11 @@ vertex, `rotor.tex:291-299` and Section 6:
   west and north edges of `v`, which makes the drawing injective.  At a
   leaf the mechanism is the identity on its single neighbor.
 -/
-import Rotor.Dual
+module
+
+public import Rotor.Dual
+
+@[expose] public section
 
 /-!
 # The pendant graph `G_M`

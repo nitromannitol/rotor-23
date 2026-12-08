@@ -1,5 +1,9 @@
-import Rotor.Support.CircuitDomainIterate
-import Rotor.Support.Passage
+module
+
+public import Rotor.Support.CircuitDomainIterate
+public import Rotor.Support.Passage
+
+@[expose] public section
 
 /-!
 # Circuit-map iterates on their domain

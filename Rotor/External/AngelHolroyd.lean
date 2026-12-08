@@ -9,7 +9,11 @@ proves it unconditionally, along the route Angel--Holroyd's own proof uses,
 through `Rotor.Bridge.abelian_holds`; the ledger node `ext-angel-holroyd`
 registers that proof.
 -/
-import Rotor.Model
+module
+
+public import Rotor.Model
+
+@[expose] public section
 
 /-!
 # Angel–Holroyd recurrence-does-not-depend-on-the-vertex statement

@@ -14,10 +14,14 @@ The `External.*` hypotheses are the cited results the paper's proof uses; each i
 proved in this repository (`Rotor/Bridge/`, `Rotor/External/LSSProved.lean`), as
 `ASSUMPTIONS.md` and `CORRESPONDENCE.md` record.
 -/
-import Rotor.Dual
-import Rotor.External.SubcriticalDecay
-import Rotor.Bridge.SubcriticalDecay
-import Rotor.Support.ConstrainedBondsProof
+module
+
+public import Rotor.Dual
+public import Rotor.External.SubcriticalDecay
+public import Rotor.Bridge.SubcriticalDecay
+public import Rotor.Support.ConstrainedBondsProof
+
+@[expose] public section
 
 /-!
 # The constrained-bonds bound (Lemma 5.3)

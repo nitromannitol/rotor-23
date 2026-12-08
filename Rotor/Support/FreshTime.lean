@@ -1,4 +1,8 @@
-import Rotor.Support.Exploration4
+module
+
+public import Rotor.Support.Exploration4
+
+@[expose] public section
 
 /-!
 # The queue length at fresh steps of the exploration
@@ -542,6 +546,5 @@ theorem measure_drop_ge (hox : G.Adj o x) (h3 : ∀ v : V, G.degree v ≤ 3) (h 
         gcongr
 
 end Measure
-
 
 end Rotor

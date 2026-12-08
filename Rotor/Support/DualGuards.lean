@@ -10,7 +10,11 @@ directed east".  When the current edge is the east side, its square's sides
 clockwise (`N, E, S, W` = `0, 1, 2, 3`), so counterclockwise from `E` the
 sides are `N, W, S` = `d - 1, d + 2, d + 1`.
 -/
-import Rotor.Exploration
+module
+
+public import Rotor.Exploration
+
+@[expose] public section
 
 /-!
 # Dual-edge and square-side identities

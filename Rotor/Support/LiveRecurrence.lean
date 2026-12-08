@@ -19,10 +19,14 @@ recurrent.
    infinitely often.  A rotor walk that visits one vertex infinitely often
    visits every vertex infinitely often [Holroyd--Propp, Lemma 6]."
 -/
-import Rotor.Support.Konig
-import Rotor.Support.DecreasingPositionsII
-import Rotor.Events
-import Rotor.External.HolroydPropp
+module
+
+public import Rotor.Support.Konig
+public import Rotor.Support.DecreasingPositionsII
+public import Rotor.Events
+public import Rotor.External.HolroydPropp
+
+@[expose] public section
 
 open Finset
 

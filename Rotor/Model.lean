@@ -39,7 +39,11 @@ How the paper's objects are modelled here:
   unreachable vertices; every statement that uses it assumes `G` is
   connected, so the junk value never arises.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The rotor-walk model on a general graph

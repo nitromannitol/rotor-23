@@ -1,4 +1,8 @@
-import Rotor.Support.GuardedFastPassage
+module
+
+public import Rotor.Support.GuardedFastPassage
+
+@[expose] public section
 
 /-!
 # Tail of the guarded passage event

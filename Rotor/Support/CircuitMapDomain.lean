@@ -1,5 +1,9 @@
-import Rotor.Support.Measurability
-import Rotor.Bridge.Abelian
+module
+
+public import Rotor.Support.Measurability
+public import Rotor.Bridge.Abelian
+
+@[expose] public section
 
 /-!
 # The circuit map on its domain

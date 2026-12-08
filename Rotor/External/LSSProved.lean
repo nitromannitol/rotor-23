@@ -1,5 +1,9 @@
-import Rotor.External.LSS
-import LatticeProb.Percolation.ProductDomination.Planar
+module
+
+public import Rotor.External.LSS
+public import LatticeProb.Percolation.ProductDomination.Planar
+
+@[expose] public section
 
 /-!
 # The Liggett--Schonmann--Stacey domination input, proved

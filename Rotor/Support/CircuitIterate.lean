@@ -17,9 +17,13 @@ The invariant: after the walk's outside actuations up to time `t`, the
 routing state has the walk's rotors outside `A_n`, and its particles outside
 `A_n` are the boundary edges not yet crossed plus the walker itself.
 -/
-import Rotor.Support.Monotone
-import Rotor.Support.WalkBasics
-import Rotor.External.OneCircuit
+module
+
+public import Rotor.Support.Monotone
+public import Rotor.Support.WalkBasics
+public import Rotor.External.OneCircuit
+
+@[expose] public section
 
 /-!
 # The circuit-iterate bridge

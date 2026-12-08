@@ -20,7 +20,11 @@ distance exactly `R`"; on a path from `u` this is the same as reaching
 distance at least `R`, since consecutive vertices are at distance at most one
 apart, and the first is the paper's wording in Section 4.
 -/
-import Rotor.Periodic
+module
+
+public import Rotor.Periodic
+
+@[expose] public section
 
 /-!
 # The path and block events of Sections 3-5

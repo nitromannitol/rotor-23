@@ -17,7 +17,11 @@ unconditionally by induction on legal routings (the standard diamond-lemma
 argument for the abelian property); the ledger node `ext-abelian` registers
 that proof.
 -/
-import Rotor.Routing
+module
+
+public import Rotor.Routing
+
+@[expose] public section
 
 /-!
 # The abelian property for legal routings

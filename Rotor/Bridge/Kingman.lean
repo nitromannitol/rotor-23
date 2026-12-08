@@ -1,5 +1,9 @@
-import Rotor.External.Kingman
-import LatticeProb.Prob.ErgodicTheorems.Kingman
+module
+
+public import Rotor.External.Kingman
+public import LatticeProb.Prob.ErgodicTheorems.Kingman
+
+@[expose] public section
 
 /-!
 # Kingman's subadditive ergodic theorem from the library

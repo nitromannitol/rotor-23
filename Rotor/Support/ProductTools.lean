@@ -3,7 +3,11 @@ Independence under product laws: the coordinates of `Measure.infinitePi` are ind
 functions of disjoint finite sets of coordinates are independent.  Support for
 `lem:block-live-paths` (the `2`-dependence of the block field).
 -/
-import Rotor.Law
+module
+
+public import Rotor.Law
+
+@[expose] public section
 
 /-!
 # Independence under product measures

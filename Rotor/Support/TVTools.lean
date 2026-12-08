@@ -4,7 +4,11 @@ changes the probability of any event by at most the total variation distance of 
 coordinate, and changing all coordinates changes it by at most the sum.  Support for
 `lem:block-live-paths` (the perturbation `δ` of the one-vertex laws).
 -/
-import Rotor.Periodic
+module
+
+public import Rotor.Periodic
+
+@[expose] public section
 
 /-!
 # Total variation and product laws

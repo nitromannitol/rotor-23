@@ -8,8 +8,12 @@ The constants are explicit: the proof gives
 $\P_0\{K\geq3k+1\}\leq(3/4)^k$, hence $\P_0\{K\geq m\}\leq(4/3)(3/4)^{m/3}$,
 that is $C = 4/3$ and $e^{-c} = (3/4)^{1/3}$.
 -/
-import Rotor.Exploration
-import Rotor.Support.ForcedCascade
+module
+
+public import Rotor.Exploration
+public import Rotor.Support.ForcedCascade
+
+@[expose] public section
 
 open Rotor MeasureTheory
 
