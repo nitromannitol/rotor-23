@@ -115,6 +115,7 @@ noncomputable def qProc (o x : V) : QueryProcess G (QueueState V) where
     intro ρ ρ' s _
     rw [qStep_hist, qStep_hist]
 
+
 section Run
 
 variable (o x : V) (ρ : Config G)

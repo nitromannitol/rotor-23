@@ -563,4 +563,5 @@ theorem active_list_W (f : Site) {d : Site} (hd : IsUnit d) (ρ : Config squareG
   rw [he] at this
   simpa using this
 
+
 end Rotor

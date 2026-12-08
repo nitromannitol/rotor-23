@@ -853,4 +853,6 @@ theorem measure_reach_all (hox : G.Adj o x) (h3 : ∀ v : V, G.degree v ≤ 3) :
 
 end Blocks
 
+
+
 end Rotor

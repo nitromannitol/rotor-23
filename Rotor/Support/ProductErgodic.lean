@@ -384,4 +384,6 @@ end DoublyPeriodic
 
 end Ergodic
 
+
+
 end Rotor

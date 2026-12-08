@@ -110,4 +110,6 @@ theorem shape_sandwich_proof (hFLP : External.OneCircuit G) (hAb : External.Abel
   refine ⟨fun x hx => hn.1 x ((hmem _ (by nlinarith) _).1 hx),
     fun x hx => (hmem _ (by nlinarith) _).2 (hn.2 x hx)⟩
 
+
+
 end Rotor

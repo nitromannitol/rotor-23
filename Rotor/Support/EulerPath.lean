@@ -162,6 +162,8 @@ theorem IsEPath.append {E : Finset (V × V)} {S : Finset V} {l : List V} {u : V}
       rw [List.head?_singleton, Option.mem_def, Option.some_inj] at hb
       subst ha; subst hb; exact he }
 
+
+
 /-- The path lemma. -/
 theorem exists_epath (E : Finset (V × V)) (S : Finset V) (y : V) (hy : y ∉ S)
     (hbal : ∀ v, v ∉ S → v ≠ y → outdeg E v ≤ indeg E v)

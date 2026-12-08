@@ -547,4 +547,5 @@ theorem measure_drop_ge (hox : G.Adj o x) (h3 : ∀ v : V, G.degree v ≤ 3) (h 
 
 end Measure
 
+
 end Rotor

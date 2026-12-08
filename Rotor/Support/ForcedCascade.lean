@@ -447,4 +447,5 @@ theorem square_forced_tests_proof (f d : Site) (hd : squareGraph.Adj f (f + d)) 
           _ = (4 / 3) * (3 / 4) ^ ((m : ℝ) / 3) := by
               rw [Real.rpow_one]; ring
 
+
 end Rotor

@@ -477,4 +477,5 @@ theorem not_recurrent_of_no_return (h : ∀ s, 1 ≤ s → Ysq M ρ o s ≠ o) :
 
 end Simulation
 
+
 end Rotor

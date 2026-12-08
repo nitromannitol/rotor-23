@@ -665,4 +665,5 @@ theorem escape (f : Site) {d : Site} (hd : IsUnit d) {h h' : List Bool} (hp : h 
     have : N ≤ (replay f d h').forced := by exact_mod_cast hK
     omega
 
+
 end Rotor

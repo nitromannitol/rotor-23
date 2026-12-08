@@ -981,4 +981,6 @@ theorem pathP_step_tested {f d : Site} {s : ExplState} {xs : List Site}
       exact Or.inl (h.tree (k - 1) _ _ (List.getElem?_eq_getElem (by omega))
         (by rw [show k - 1 + 1 = k by omega]; exact List.getElem?_eq_getElem hk))
 
+
+
 end Rotor

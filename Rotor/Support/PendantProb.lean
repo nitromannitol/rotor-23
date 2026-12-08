@@ -238,4 +238,5 @@ theorem measure_badEvent_lt_one (hM : 50331645 ≤ M) (o : Site) :
   (measure_badEvent_le M hM o).trans_lt
     (pow_lt_one₀ (zero_le) (ENNReal.inv_lt_one.2 one_lt_two) (by norm_num))
 
+
 end Rotor

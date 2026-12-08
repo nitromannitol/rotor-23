@@ -156,4 +156,5 @@ theorem square_active_list_proof (f d : Site) (hd : squareGraph.Adj f (f + d))
   · exact active_list_W f hd' ρ n he hW
   · exact active_list_S f hd' ρ n he hS
 
+
 end Rotor
