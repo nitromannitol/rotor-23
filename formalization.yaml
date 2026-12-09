@@ -40,7 +40,7 @@ sources:
       the paper is formalized; see status.scope for cited inputs and
       fidelity.divergences for the places where
       a Lean statement is not literally the paper's.
-    license: "arXiv non-exclusive distribution license 1.0"
+    license: "Apache-2.0"
     author_endorsement: "n/a"   # the formalizer is an author of the source
 
 related_formalizations:
