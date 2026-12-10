@@ -276,13 +276,24 @@ theorem dirOf_dirVec (a : Dir) : dirOf (dirVec a) = a := by
 
 theorem dirVec_dirOf_of_adj {v w : Site} (h : squareGraph.Adj v w) :
     v + dirVec (dirOf (w - v)) = w := by
-  rw [squareGraph_adj] at h
-  obtain ⟨a, b⟩ := v
-  obtain ⟨c, d⟩ := w
-  simp only [Prod.mk_sub_mk, dirOf, dirVec, Prod.mk.injEq] at h ⊢
-  rcases abs_cases (a - c) with ⟨h1, h1'⟩ | ⟨h1, h1'⟩ <;>
-  rcases abs_cases (b - d) with ⟨h2, h2'⟩ | ⟨h2, h2'⟩ <;>
-  · split_ifs <;> simp_all <;> omega
+  have key : ∃ a : Dir, w - v = dirVec a := by
+    rw [squareGraph_adj, abs_sub_comm v.1, abs_sub_comm v.2] at h
+    have hx : |w.1 - v.1| ≤ 1 := by linarith [abs_nonneg (w.2 - v.2)]
+    have hy : |w.2 - v.2| ≤ 1 := by linarith [abs_nonneg (w.1 - v.1)]
+    rcases Int.abs_le_one_iff.1 hx with hx | hx | hx <;>
+    rcases Int.abs_le_one_iff.1 hy with hy | hy | hy
+    · rw [hx, hy] at h; norm_num at h
+    · exact ⟨0, Prod.ext hx hy⟩
+    · exact ⟨2, Prod.ext hx hy⟩
+    · exact ⟨1, Prod.ext hx hy⟩
+    · rw [hx, hy] at h; norm_num at h
+    · rw [hx, hy] at h; norm_num at h
+    · exact ⟨3, Prod.ext hx hy⟩
+    · rw [hx, hy] at h; norm_num at h
+    · rw [hx, hy] at h; norm_num at h
+  obtain ⟨a, ha⟩ := key
+  rw [ha, dirOf_dirVec, ← ha]
+  exact add_sub_cancel v w
 
 /-- The four neighbors of a lattice site, indexed by direction. -/
 def nbr (v : Site) : Dir ≃ squareGraph.neighborSet v where
@@ -334,6 +345,7 @@ theorem squareEmb_injective : Function.Injective squareEmb := by
   simp at h0 h1
   exact Prod.ext h0 h1
 
+set_option backward.proofsInPublic true in
 /-- The square lattice as a doubly periodic graph: `ℤ²` acting on itself by
 translation, with the standard basis. -/
 noncomputable def squarePeriodic : DoublyPeriodic squareGraph where
@@ -392,6 +404,7 @@ def pendantGraph (M : ℕ) : SimpleGraph (PVertex M) where
     cases x <;> simp only [pendantAdj] at h
     exact squareGraph.irrefl h⟩
 
+set_option backward.proofsInPublic true in
 /-- The neighbors of a lattice vertex of `G_M`, in the clockwise order
 `N, E, S, W, L_1, …, L_M`. -/
 def pendantNbrLattice (M : ℕ) (v : Site) : Fin (M + 4) ≃ (pendantGraph M).neighborSet (.inl v) where
@@ -453,6 +466,7 @@ theorem pendantTurn_pow (M : ℕ) (v : Site) (k : ℕ) (a : Fin (M + 4)) :
     congr 1
     rw [Nat.cast_succ, add_assoc]
 
+set_option backward.proofsInPublic true in
 /-- The clockwise rotor mechanism on `G_M`: order `N, E, S, W, L_1, …, L_M` at
 lattice vertices, the identity at leaves. -/
 def pendantMech (M : ℕ) : Mechanism (pendantGraph M) where
